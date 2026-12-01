@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FasalVaidya — Offline Edge-AI Crop Doctor</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b5e20" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌿</span>
+      <div>
+        <h1>FasalVaidya</h1>
+        <p id="subtitle">Offline Edge-AI Crop Disease Doctor</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <span id="network-badge" class="badge online">● Online • Edge Cached</span>
+      <button id="lang-toggle" class="btn-outline" onclick="toggleLanguage()">हिंदी / EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Upload Card -->
+    <section class="card upload-card">
+      <h2 id="upload-title">Scan or Upload Crop Leaf</h2>
+      <p id="upload-desc" class="muted">
+        Runs 100% on-device with zero internet required after initial load.
+      </p>
+
+      <div class="upload-actions">
+        <label for="leaf-input" class="btn-primary">
+          📷 <span id="btn-upload-text">Capture / Upload Leaf Photo</span>
+        </label>
+        <input type="file" id="leaf-input" accept="image/*" capture="environment" hidden />
+      </div>
+
+      <!-- 1-Click Sample Leaf Generator for Instant Judge Testing -->
+      <div class="samples-box">
+        <p class="sample-label" id="sample-label">⚡ Quick Test Samples (1-Click Demo):</p>
+        <div class="sample-buttons">
+          <button class="btn-sample" onclick="loadSampleLeaf('tomato_blight')">🍅 Tomato Early Blight</button>
+          <button class="btn-sample" onclick="loadSampleLeaf('wheat_rust')">🌾 Wheat Yellow Rust</button>
+          <button class="btn-sample" onclick="loadSampleLeaf('rice_blast')">🌱 Rice Leaf Blast</button>
+          <button class="btn-sample" onclick="loadSampleLeaf('healthy_crop')">✅ Healthy Crop Leaf</button>
+        </div>
+      </div>
+
+      <!-- Preview & Hidden Canvas for Pixel/Feature Extraction -->
+      <div id="preview-wrapper" class="preview-wrapper hidden">
+        <img id="leaf-preview" alt="Selected crop leaf" />
+        <canvas id="analysis-canvas" width="224" height="224" hidden></canvas>
+        <button class="btn-analyze" onclick="runDiagnosis()">
+          🔍 <span id="btn-analyze-text">Diagnose Crop Now</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Diagnosis Result Card -->
+    <section id="result-card" class="card result-card hidden">
+      <div class="result-header">
+        <div>
+          <span id="severity-tag" class="tag warning">Moderate Risk</span>
+          <h2 id="disease-name">Tomato Early Blight</h2>
+          <p id="crop-name" class="muted">Crop: Tomato (Solanum lycopersicum)</p>
+        </div>
+        <div class="metrics">
+          <div class="metric-pill">
+            <span class="metric-val" id="confidence-val">94.2%</span>
+            <span class="metric-lbl" id="lbl-conf">Confidence</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-val" id="latency-val">42 ms</span>
+            <span class="metric-lbl" id="lbl-lat">Edge Latency</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-bar">
+        <button id="speak-btn" class="btn-voice" onclick="speakDiagnosis()">
+          🔊 <span id="btn-speak-text">Listen to Advice (Audio)</span>
+        </button>
+        <button class="btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+      </div>
+
+      <div class="treatment-grid">
+        <div class="info-box">
+          <h3 id="lbl-symptoms">🔎 Key Symptoms</h3>
+          <p id="symptoms-text"></p>
+        </div>
+        <div class="info-box organic">
+          <h3 id="lbl-organic">🌱 Organic & Preventive Cure</h3>
+          <p id="organic-text"></p>
+        </div>
+        <div class="info-box chemical">
+          <h3 id="lbl-chemical">🧪 Recommended Fungicide / Dosage</h3>
+          <p id="chemical-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offline Local History -->
+    <section class="card history-card">
+      <div class="history-header">
+        <h3 id="lbl-history">📂 Offline Saved Scan History (Device Storage)</h3>
+        <button class="btn-text" onclick="clearHistory()">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="muted">No scans saved yet. Test a sample leaf above!</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>FasalVaidya • Built by Krishna Singh • INNOVATE INDIA Hackathon 2026</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

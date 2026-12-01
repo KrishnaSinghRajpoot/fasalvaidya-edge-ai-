@@ -1,0 +1,9 @@
+{
+  "name": "FasalVaidya — Offline Edge-AI Crop Doctor",
+  "short_name": "FasalVaidya",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f4",
+  "theme_color": "#1b5e20",
+  "description": "Offline-first Edge-AI crop disease detection and bilingual treatment advisor for smallholder farmers."
+}
